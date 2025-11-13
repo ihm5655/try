@@ -147,6 +147,38 @@
     <div class="container">
         <h1>환영합니다! 🎉</h1>
         <p>새로운 경험을 시작할 준비가 되셨나요?<br>아래 버튼을 클릭하여 계속 진행하세요.</p>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>설문지</title>
+</head>
+<body>
+  <h1>설문지</h1>
+  <form id="survey-form">
+    <label>1. 이름: <input type="text" name="name" required></label><br><br>
+    <label>2. 이메일: <input type="email" name="email" required></label><br><br>
+    <label>3. 의견: <textarea name="message" rows="4" cols="40"></textarea></label><br><br>
+    <button type="submit">제출하기</button>
+  </form>
+
+  <script>
+    document.querySelector("#survey-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); // 폼이 새로고침되는 걸 방지
+      const formData = Object.fromEntries(new FormData(e.target).entries());
+
+      await fetch("https://script.google.com/macros/s/AKfycbyP-t0qTLjn3hsNddF4UaiLMtiu2-y-IJTjR4ekJwrf7BK1D6xYp3oUZzc8YFhf42ou/exec", {
+        method: "POST",
+        body: JSON.stringify(formData)
+      });
+
+      alert("설문이 성공적으로 제출되었습니다! 😊");
+      e.target.reset(); // 폼 초기화
+    });
+  </script>
+</body>
+</html>
+
         <button class="btn" onclick="location.href='a.html'">다음</button>
     </div>
 </body>
