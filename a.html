@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>행운의 날</title>
+    <title>행운의 날 - 설문지</title>
     <style>
         * {
             margin: 0;
@@ -18,8 +18,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            overflow: hidden;
+            padding: 40px 20px;
+            overflow-x: hidden;
             position: relative;
         }
 
@@ -27,10 +27,9 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border-radius: 24px;
-            padding: 80px 50px;
+            padding: 50px 40px;
             max-width: 700px;
             width: 100%;
-            text-align: center;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             animation: fadeIn 1s ease-out;
             position: relative;
@@ -49,14 +48,15 @@
         }
 
         h1 {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 700;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             animation: slideDown 1s ease-out 0.3s both;
+            text-align: center;
         }
 
         @keyframes slideDown {
@@ -71,11 +71,13 @@
         }
 
         .subtitle {
-            font-size: 2rem;
+            font-size: 1.3rem;
             color: #555;
             font-weight: 600;
             animation: slideUp 1s ease-out 0.6s both;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            text-align: center;
+            margin-bottom: 10px;
         }
 
         @keyframes slideUp {
@@ -89,10 +91,97 @@
             }
         }
 
+        .emoji {
+            font-size: 2.5rem;
+            display: block;
+            text-align: center;
+            animation: bounce 2s ease-in-out infinite;
+            margin: 20px 0 30px 0;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f093fb, #f5576c, transparent);
+            margin: 30px 0;
+            animation: slideUp 1s ease-out 0.8s both;
+        }
+
+        form {
+            animation: slideUp 1s ease-out 1s both;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 0 4px rgba(240, 147, 251, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.5);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
         .sparkle {
             position: fixed;
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             background: white;
             border-radius: 50%;
             animation: sparkle 2s ease-in-out infinite;
@@ -107,22 +196,6 @@
             50% {
                 opacity: 1;
                 transform: scale(1);
-            }
-        }
-
-        .emoji {
-            font-size: 4rem;
-            display: inline-block;
-            animation: bounce 2s ease-in-out infinite;
-            margin: 30px 0;
-        }
-
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-20px);
             }
         }
 
@@ -161,14 +234,17 @@
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
             h1 {
-                font-size: 2.5rem;
+                font-size: 2.2rem;
             }
             .subtitle {
-                font-size: 1.5rem;
+                font-size: 1.1rem;
             }
             .emoji {
-                font-size: 3rem;
+                font-size: 2rem;
             }
         }
     </style>
@@ -179,8 +255,17 @@
     
     <div class="container">
         <h1>환영합니다</h1>
-        <div class="emoji">🍀✨</div>
         <p class="subtitle">오늘은 행운의 날</p>
+        <div class="emoji">🍀✨</div>
+        
+        <div class="divider"></div>
+        
+        <form id="survey-form">
+            <label>1. 이름: <input type="text" name="name" required></label>
+            <label>2. 이메일: <input type="email" name="email" required></label>
+            <label>3. 의견: <textarea name="message" rows="4"></textarea></label>
+            <button type="submit">제출하기</button>
+        </form>
     </div>
 
     <script>
@@ -198,6 +283,18 @@
 
         // 주기적으로 반짝이 생성
         setInterval(createSparkle, 300);
+
+        // 설문지 제출 처리
+        document.querySelector("#survey-form").addEventListener("submit", async (e) => {
+            e.preventDefault(); // 폼이 새로고침되는 걸 방지
+            const formData = Object.fromEntries(new FormData(e.target).entries());
+            await fetch("https://script.google.com/macros/s/AKfycbyP-t0qTLjn3hsNddF4UaiLMtiu2-y-IJTjR4ekJwrf7BK1D6xYp3oUZzc8YFhf42ou/exec", {
+                method: "POST",
+                body: JSON.stringify(formData)
+            });
+            alert("설문이 성공적으로 제출되었습니다! 😊");
+            e.target.reset(); // 폼 초기화
+        });
     </script>
 </body>
 </html>
